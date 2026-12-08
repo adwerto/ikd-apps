@@ -20,4 +20,4 @@ Kod nie zawiera bazy użytkownika, historii, tokenów ani rzeczywistych identyfi
 
 Uruchom `python tools/validate.py`. GitHub Actions wykonuje ten sam zestaw na Linux/Python3.14. Testy znajdują się w ukrytym `.validation`, aby sklep HA nie wykrywał przykładowych manifestów jako dodatkowych App. Protokół panelu pozostaje 0.2.9; numer pakietu jest osobny.
 
-Wersja kandydująca: **0.2.9.3**. Publikacja i migracja produkcyjna wymagają jeszcze podłączenia repozytorium oraz odbioru.
+Aktualne wydanie: **0.2.9.3**. Pakiet przeszedł testy CI i odbiór migracji istniejącej instalacji. Przy przejściu z lokalnej App należy wykonać procedurę z MIGRATION.md.
