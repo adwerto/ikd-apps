@@ -1,0 +1,10 @@
+{
+  "source_path": "custom_components/solarman/inverter_definitions/deye_hybrid.yaml",
+  "source_sha256": "48f8215175ac405bfea5cb20b410e835f8036a122a5cdcfeb08ca09fc0fe5981",
+  "battery_source_path": "custom_components/solarman/sensor.py",
+  "battery_source_sha256": "bb490df94129cdfbd00c47fd0649fc093863ba36114cc97334cbf4eef7d97b49",
+  "grid_sign": "positive_import",
+  "battery_sign": "positive_discharge",
+  "basis": "Installed Deye profile plus 100/103 import-growth hours with positive mean grid (mixed flow possible); installed sensor.py explicitly maps battery >50 to discharging and <-50 to charging.",
+  "verified_at": "2026-11-05"
+}

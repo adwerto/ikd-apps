@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.sqlite*
+*.db
+*.log
+*.tar*
+*.zip
+.env*
+site.json
+audit.json
+continuity.json
+temperature-quality.json
+policy.json
+migration/
+.validation-work/

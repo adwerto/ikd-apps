@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "model": "Rotenso Airmi AIMG80X1 R14",
+  "signals": [
+    {
+      "dp": "106",
+      "entity_id": "sensor.pompa_rotenso_temperatura_wody_wejsciowej",
+      "name": "Temperatura wody wejściowej",
+      "kind": "measurement",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "107",
+      "entity_id": "sensor.pompa_rotenso_temperatura_wody_wyjsciowej",
+      "name": "Temperatura wody wyjściowej",
+      "kind": "measurement",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "108",
+      "entity_id": "sensor.pompa_rotenso_zasobnik_cwu",
+      "name": "Temperatura zasobnika CWU",
+      "kind": "measurement",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "118",
+      "entity_id": "sensor.pompa_rotenso_temperatura_zewnetrzna",
+      "name": "Temperatura zewnętrzna",
+      "kind": "measurement",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "109",
+      "entity_id": "sensor.pompa_rotenso_tryb_pracy",
+      "name": "Tryb pracy",
+      "kind": "measurement",
+      "unit": null,
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "121",
+      "entity_id": "sensor.pompa_rotenso_czestotliwosc_sprezarki",
+      "name": "Częstotliwość sprężarki",
+      "kind": "measurement",
+      "unit": "Hz",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "119",
+      "entity_id": "sensor.pompa_rotenso_temperatura_tloczna",
+      "name": "Temperatura tłoczna",
+      "kind": "measurement",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "120",
+      "entity_id": "sensor.pompa_rotenso_temperatura_ssania",
+      "name": "Temperatura ssania",
+      "kind": "measurement",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "125",
+      "entity_id": "sensor.pompa_rotenso_wentylator_dc_1",
+      "name": "Wentylator DC 1",
+      "kind": "measurement",
+      "unit": "RPM",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "126",
+      "entity_id": "sensor.pompa_rotenso_wentylator_dc_2",
+      "name": "Wentylator DC 2",
+      "kind": "measurement",
+      "unit": "RPM",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "127",
+      "entity_id": "sensor.pompa_rotenso_przeplyw_wody",
+      "name": "Przepływ wody",
+      "kind": "measurement",
+      "unit": "L/min",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "128",
+      "entity_id": "sensor.pompa_rotenso_napiecie_ac",
+      "name": "Napięcie AC",
+      "kind": "measurement",
+      "unit": "V",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "6",
+      "entity_id": "sensor.pompa_rotenso_kod_bledu",
+      "name": "Kod błędu",
+      "kind": "measurement",
+      "unit": null,
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "114",
+      "entity_id": "binary_sensor.pompa_rotenso_ochrona_przeciwzamrozeniowa",
+      "name": "Ochrona przeciwzamrożeniowa",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "binary_sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "115",
+      "entity_id": "binary_sensor.pompa_rotenso_odszranianie",
+      "name": "Odszranianie",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "binary_sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "116",
+      "entity_id": "binary_sensor.pompa_rotenso_pompa_wody",
+      "name": "Pompa wody",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "binary_sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "117",
+      "entity_id": "binary_sensor.pompa_rotenso_zawor_4_drogowy",
+      "name": "Zawór 4-drogowy",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "binary_sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "130",
+      "entity_id": "binary_sensor.pompa_rotenso_flaga_bledu",
+      "name": "Flaga błędu",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "binary_sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "165",
+      "entity_id": "binary_sensor.pompa_rotenso_tryb_urlopowy",
+      "name": "Tryb urlopowy",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "binary_sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "101",
+      "entity_id": "switch.pompa_rotenso",
+      "name": "Tryb cichy",
+      "kind": "status",
+      "unit": null,
+      "scaling": null,
+      "platform": "switch",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "103",
+      "entity_id": "number.pompa_rotenso_temperatura_zadana_ogrzewania",
+      "name": "Temperatura zadana ogrzewania",
+      "kind": "setpoint",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "number",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "104",
+      "entity_id": "number.pompa_rotenso_temperatura_zadana_cwu",
+      "name": "Temperatura zadana CWU",
+      "kind": "setpoint",
+      "unit": "°C",
+      "scaling": 0.1,
+      "platform": "number",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "129",
+      "entity_id": "sensor.pompa_rotenso_prad_ac",
+      "name": "Prąd AC",
+      "kind": "measurement",
+      "unit": "A",
+      "scaling": 0.1,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "122",
+      "entity_id": "sensor.pompa_rotenso_zawor_eev_glowny",
+      "name": "Zawór EEV główny",
+      "kind": "measurement",
+      "unit": "steps",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    },
+    {
+      "dp": "123",
+      "entity_id": "sensor.pompa_rotenso_zawor_eev_dodatkowy",
+      "name": "Zawór EEV dodatkowy",
+      "kind": "measurement",
+      "unit": "steps",
+      "scaling": null,
+      "platform": "sensor",
+      "mapping_evidence": "current LocalTuya config + unique friendly-name match"
+    }
+  ],
+  "sv1_entity": null,
+  "sv1_mapping_verified": false,
+  "active_circuit_entity": null,
+  "active_circuit_verified": false,
+  "device_id": null,
+  "flow_model": {
+    "verified": true,
+    "dp": 127,
+    "scale": 1,
+    "unit": "m³/h",
+    "normalized_key": "flow_L_min",
+    "evidence": "user-supplied Tuya device model and Smart Life screenshot 2026-11-06; not independent meter calibration"
+  },
+  "metadata_evidence": "LocalTuya options verified after 0.2.6.1 corrections; measurements still read from HA"
+}

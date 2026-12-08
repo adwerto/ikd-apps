@@ -1,0 +1,24 @@
+name: Inteligentny Komfort Domu
+version: "0.2.9.3"
+slug: ikd_managed
+description: Doradca komfortu z trwałym archiwum, bez sterowania CO
+arch:
+  - aarch64
+startup: application
+boot: manual
+init: true
+stdin: true
+timeout: 60
+homeassistant_api: true
+map:
+  - type: homeassistant_config
+    path: /legacy
+    read_only: true
+  - type: app_config
+    path: /config
+    read_only: false
+watchdog: "http://[HOST]:8099/health"
+options:
+  recovery_mode: false
+schema:
+  recovery_mode: bool

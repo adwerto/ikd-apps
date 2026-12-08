@@ -1,0 +1,19 @@
+name: Inteligentny Komfort Domu
+version: "0.2.2"
+slug: inteligentny_komfort_domu
+description: Doradca komfortu, bez wykonywania zmian CO
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: true
+timeout: 60
+homeassistant_api: true
+map:
+  - type: homeassistant_config
+    path: /homeassistant
+    read_only: false
+watchdog: "http://[HOST]:8099/health"
+options: {}
+schema: {}
