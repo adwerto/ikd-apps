@@ -5,6 +5,7 @@ const phoneOptions={
  lacznosc:'Brak odczytów · 15 min',raport:'Raport poranny · 07:00'
 };
 const phoneId=k=>'input_boolean.ikd_telefon_'+k;
+const dryScript='script.ikd_telefon_test_przyciski',dryState='input_text.ikd_telefon_test_przyciski';
 const phoneTest='script.ikd_telefon_test';
 const CO='number.pompa_rotenso_temperatura_zadana_ogrzewania', ROOM='sensor.salon_termostat_local_temperature',
  AUX='sensor.salon_temperatura', STATUS='sensor.ikd_status', TOKEN='input_text.ikd_co_decyzja';
@@ -83,7 +84,7 @@ class Komfort extends HTMLElement{
   const key='ikd.030.'+(h.user?.id||'local');
   if(key!==this.key){this.key=key;try{this.mode=localStorage.getItem(key)==='advice'?'advice':'confirm'}catch{}}
   if(this.details)this.details.hass=h;
-  const refs=[STATUS,TOKEN,CO,ROOM,AUX,phoneTest,...Object.keys(phoneOptions).map(phoneId),...guards,...Object.keys(h.states[STATUS]?.attributes?.adviser?.decision?.source_bindings||{})].map(id=>h.states[id]);
+  const refs=[STATUS,TOKEN,CO,ROOM,AUX,phoneTest,dryScript,dryState,...Object.keys(phoneOptions).map(phoneId),...guards,...Object.keys(h.states[STATUS]?.attributes?.adviser?.decision?.source_bindings||{})].map(id=>h.states[id]);
   if(!this.refs||refs.some((r,i)=>r!==this.refs[i]))this.render();
   this.refs=refs;
  }
@@ -103,6 +104,14 @@ class Komfort extends HTMLElement{
   if(!id||this.busy||this.phoneBusy)return;
   if(this.open&&id.startsWith('phone-')){
    const k=id.slice(6),test=k==='test';
+   if(k==='dry'){
+    if(this.h.states[dryScript]?.state!=='off')return;
+    this.phoneBusy=true;this.phoneNote='';this.render();
+    try{await this.h.callService('script','turn_on',{entity_id:dryScript})}
+    catch{this.phoneNote='Nie udało się uruchomić testu'}
+    finally{this.phoneBusy=false;this.render()}
+    return;
+   }
    if(!test&&!Object.hasOwn(phoneOptions,k))return;
    const entity_id=test?phoneTest:phoneId(k),state=this.h.states[entity_id]?.state;
    if(!['on','off'].includes(state)||test&&state==='on')return;
@@ -151,6 +160,17 @@ class Komfort extends HTMLElement{
   }catch{this.delta=null}
   if(this.isConnected)this.render();
  }
+ dryResult(){
+  const raw=this.h.states[dryState]?.state||'';
+  const running=this.h.states[dryScript]?.state==='on';
+  const steps=raw.split(' | ').slice(1);
+  if(steps.some(x=>x.includes('timeout')))return 'Czas minął. Uruchom test ponownie.';
+  if(steps.some(x=>x.includes('brak')))return 'Brak potwierdzenia użytkownika.';
+  const labels=['Zatwierdź','Odrzuć','Odłóż 2 h'];
+  if(running&&steps.length<3)return 'Na telefonie wybierz: '+labels[steps.length];
+  if(steps.length===3)return steps.every((x,i)=>x===(i+1)+'/3 '+['yes','no','later'][i]+' auth')?'Test zaliczony · 3/3':'Inna kolejność odpowiedzi. Powtórz test.';
+  return 'Symulacja bez zmiany CO';
+ }
  settings(){
   const mode=(id,label)=>`<button id="${id}" aria-pressed="${this.draft===id}">${icon(this.draft===id?'check-circle':'circle-outline')} ${label}</button>`;
   const band=this.h.states[STATUS]?.attributes?.comfort_band_C;
@@ -164,6 +184,8 @@ class Komfort extends HTMLElement{
     return `<button class="phone" role="switch" aria-checked="${enabled}" id="phone-${k}" ${this.phoneBusy||!['on','off'].includes(v)?'disabled':''}>${label} ${icon(enabled?'toggle-switch':'toggle-switch-off-outline')}</button>`;
    }).join('')}
    <button id="phone-test" ${this.phoneBusy||this.h.states[phoneTest]?.state!=='off'?'disabled':''}>${icon('send-outline')} Wyślij test</button>
+   <button id="phone-dry" ${this.phoneBusy||this.h.states[dryScript]?.state!=='off'?'disabled':''}>${icon('gesture-tap')} Test 3 przycisków</button>
+   <small aria-live="polite">${this.dryResult()}</small>
    <small role="status">${this.phoneNote||''}</small>
    <h4>Komfort w salonie</h4><p>${temp(band?.[0])} – ${temp(band?.[1])} · wg IKD</p>
    <button class="accent" id="save">Zapisz tryb</button></aside>`;
