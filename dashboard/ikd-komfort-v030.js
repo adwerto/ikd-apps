@@ -18,7 +18,12 @@ function model(states,now=Date.now()){
  const weather=live&&!s.forecast_errors?.length&&s.adviser?.observations?.weather?.quality==='available'&&fresh(s.forecast_fetched_at,now,7200000);
  const quality=live&&s.temperature_quality?.usable_for_recommendation&&room!=null&&room===s.temperature_C;
  const current=pump&&quality&&co!=null&&co===s.co_C&&d.status==='current'&&Date.parse(d.valid_until)>now&&weather&&
- Object.entries(d.source_bindings||{}).every(([id,val])=>read(states[id])===val);
+ Object.entries(d.source_bindings||{}).every(([id,val])=>{
+  const actual=read(states[id]);
+  // Water readings can advance between advisory snapshots. Never relax approval checks.
+  const water=['sensor.pompa_rotenso_temperatura_wody_wyjsciowej','sensor.pompa_rotenso_temperatura_wody_wejsciowej'].includes(id);
+  return actual!=null&&(actual===val||(d.code==='hold'&&water&&Math.abs(actual-val)<=0.5));
+ });
  let p=[];try{p=JSON.parse(states[TOKEN]?.state)}catch{}
  if(!Array.isArray(p)||p.length!==7)p=[];
  const up=d.code==='review_increase',down=d.code==='review_decrease';
