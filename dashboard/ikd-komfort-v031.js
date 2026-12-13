@@ -160,16 +160,25 @@ class Komfort extends HTMLElement{
   }catch{this.delta=null}
   if(this.isConnected)this.render();
  }
- dryResult(){
+ drySession(){
   const raw=this.h.states[dryState]?.state||'';
-  const running=this.h.states[dryScript]?.state==='on';
-  const steps=raw.split(' | ').slice(1);
-  if(steps.some(x=>x.includes('timeout')))return 'Czas minął. Uruchom test ponownie.';
-  if(steps.some(x=>x.includes('brak')))return 'Brak potwierdzenia użytkownika.';
-  const labels=['Zatwierdź','Odrzuć','Odłóż 2 h'];
-  if(running&&steps.length<3)return 'Na telefonie wybierz: '+labels[steps.length];
-  if(steps.length===3)return steps.every((x,i)=>x===(i+1)+'/3 '+['yes','no','later'][i]+' auth')?'Test zaliczony · 3/3':'Inna kolejność odpowiedzi. Powtórz test.';
-  return 'Symulacja bez zmiany CO';
+  if(!raw.startsWith('D:'))return;
+  try{
+   const d=JSON.parse(raw.slice(2));
+   if(Array.isArray(d)&&d.length===7&&d[0]==='D1'&&Array.isArray(d[3])&&[d[1],...d.slice(4)].every(Number.isFinite))return d;
+  }catch{}
+ }
+ dryLabel(){
+  const d=this.drySession();
+  return d&&d[1]*1000>Date.now()&&d[3].length<3?'Ponów powiadomienie':'Test 3 przycisków';
+ }
+ dryResult(){
+  const d=this.drySession();
+  if(!d)return 'Dowolna kolejność · 10 minut · bez zmiany CO';
+  const labels={YES:'Zatwierdź',NO:'Odrzuć',LATER:'Odłóż'};
+  const list=Object.keys(labels).map(k=>(d[3].includes(k)?'✓ ':'○ ')+labels[k]).join(' · ');
+  const status=d[3].length===3?(d[6]?'Odebrano 3/3 · sprawdź użytkownika':'Test zaliczony · 3/3'):d[1]*1000<=Date.now()?'Test zakończony':'Odebrano '+d[3].length+'/3';
+  return status+'<br>'+list+'<br>Kliknięcia: '+d[4]+' · Inny identyfikator: '+d[5]+' · Bez użytkownika: '+d[6];
  }
  settings(){
   const mode=(id,label)=>`<button id="${id}" aria-pressed="${this.draft===id}">${icon(this.draft===id?'check-circle':'circle-outline')} ${label}</button>`;
@@ -184,7 +193,7 @@ class Komfort extends HTMLElement{
     return `<button class="phone" role="switch" aria-checked="${enabled}" id="phone-${k}" ${this.phoneBusy||!['on','off'].includes(v)?'disabled':''}>${label} ${icon(enabled?'toggle-switch':'toggle-switch-off-outline')}</button>`;
    }).join('')}
    <button id="phone-test" ${this.phoneBusy||this.h.states[phoneTest]?.state!=='off'?'disabled':''}>${icon('send-outline')} Wyślij test</button>
-   <button id="phone-dry" ${this.phoneBusy||this.h.states[dryScript]?.state!=='off'?'disabled':''}>${icon('gesture-tap')} Test 3 przycisków</button>
+   <button id="phone-dry" ${this.phoneBusy||this.h.states[dryScript]?.state!=='off'?'disabled':''}>${icon('gesture-tap')} ${this.dryLabel()}</button>
    <small aria-live="polite">${this.dryResult()}</small>
    <small role="status">${this.phoneNote||''}</small>
    <h4>Komfort w salonie</h4><p>${temp(band?.[0])} – ${temp(band?.[1])} · wg IKD</p>
